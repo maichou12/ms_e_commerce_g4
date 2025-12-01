@@ -1,0 +1,18 @@
+type Compte {
+  id: ID!
+  numCompte: ID!
+  solde: Float!
+  typeCompte: String
+  codeMarchand: Int
+  dateCreation: String
+}
+
+type Query {
+  getCompte(numCompte: ID!): Compte
+}
+
+type Mutation {
+  createCompte(typeCompte: String, initialSolde: Float): Compte
+  debiter(numCompte: ID!, montant: Float!): Compte
+  crediter(numCompte: ID!, montant: Float!): Compte
+}

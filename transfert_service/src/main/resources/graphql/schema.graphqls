@@ -1,0 +1,15 @@
+type Transfer {
+    id: ID!
+    montant: Float!
+    dateTransfert: String
+    type: String!
+}
+
+type Query {
+    consultPayment(id: ID!): Transfer
+}
+
+type Mutation {
+    receivePayment(montant: Float!): Transfer
+    refundPayment(id: ID!, montant: Float!): Transfer
+}
