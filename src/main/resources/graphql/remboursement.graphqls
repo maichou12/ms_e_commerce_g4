@@ -1,0 +1,36 @@
+type Remboursement {
+    id: ID!
+    transactionId: ID!
+    montantRembourse: Float!
+    motif: String!
+    statut: String!
+    compteClientId: ID!
+    codeMarchand: Int!  # CORRIGÉ : "codeMarchand"
+    dateDemande: String!
+    dateTraitement: String
+    commentaireTraitement: String
+}
+
+type Query {
+    remboursementById(id: ID!): Remboursement
+    mesRemboursements(compteClientId: ID!): [Remboursement]!
+    remboursementsParMarchant(codeMarchand: Int!): [Remboursement]!  # CORRIGÉ : "codeMarchand"
+    tousRemboursements(statut: String): [Remboursement]!
+}
+
+type Mutation {
+    demanderRemboursement(
+        transactionId: ID!
+        montant: Float!
+        motif: String!
+        codeMarchand: Int!  # CORRIGÉ : "codeMarchand"
+    ): Remboursement!
+    
+    traiterRemboursement(
+        remboursementId: ID!
+        decision: String!
+        commentaire: String
+    ): Remboursement!
+    
+    annulerRemboursement(remboursementId: ID!): Remboursement!
+}
