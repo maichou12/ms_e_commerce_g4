@@ -1,3 +1,7 @@
+# ============================
+#        TRANSFERT
+# ============================
+
 type Transfer {
     id: ID!
     montant: Float!
@@ -7,9 +11,54 @@ type Transfer {
 
 type Query {
     consultPayment(id: ID!): Transfer
+
+    # ============================
+    #    REMBOURSEMENT - QUERIES
+    # ============================
+    remboursementById(id: ID!): Remboursement
+    mesRemboursements(compteClientId: ID!): [Remboursement]!
+    remboursementsParMarchant(codeMarchand: Int!): [Remboursement]!
+    tousRemboursements(statut: String): [Remboursement]!
 }
 
 type Mutation {
     receivePayment(montant: Float!): Transfer
     refundPayment(id: ID!, montant: Float!): Transfer
+
+    # ============================
+    #    REMBOURSEMENT - MUTATIONS
+    # ============================
+    demanderRemboursement(
+        transactionId: ID!
+        montant: Float!
+        motif: String!
+        codeMarchand: Int!
+    ): Remboursement!
+
+    traiterRemboursement(
+        remboursementId: ID!
+        decision: String!
+        commentaire: String
+    ): Remboursement!
+
+    annulerRemboursement(
+        remboursementId: ID!
+        ): Remboursement!
+}
+
+# ============================
+#     REMBOURSEMENT
+# ============================
+
+type Remboursement {
+    id: ID!
+    transactionId: ID!
+    montantRembourse: Float!
+    motif: String!
+    statut: String!
+    compteClientId: ID!
+    codeMarchand: Int!
+    dateDemande: String!
+    dateTraitement: String
+    commentaireTraitement: String
 }
